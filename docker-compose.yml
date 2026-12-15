@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: brainchain_pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-brainchain}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-brainchain_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-brainchain_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - brainchain_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-brainchain} -d ${POSTGRES_DB:-brainchain_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  brainchain_pgdata:
