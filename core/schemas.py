@@ -49,8 +49,11 @@ class RoleDecompositionResponse(BaseModel):
 class SynergyBreakdown(BaseModel):
     domain_cosine: float
     skills_cosine: float
+    target_skills_cosine: float
     domain_alignment: float = Field(..., ge=0.0, le=1.0)
+    target_skill_match: float = Field(..., ge=0.0, le=1.0)
     skill_complementarity: float = Field(..., ge=0.0, le=1.0)
+    effective_skill_score: float = Field(..., ge=0.0, le=1.0)
     w_score: float = Field(..., ge=0.0, le=1.0)
 
 

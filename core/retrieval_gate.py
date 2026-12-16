@@ -21,21 +21,29 @@ def cosine_similarity(vec_a: np.ndarray, vec_b: np.ndarray) -> float:
 def compute_synergy_breakdown(
     alpha_e_domain: np.ndarray,
     alpha_e_skills: np.ndarray,
+    target_e_skills_ideal: np.ndarray,
     beta_e_domain: np.ndarray,
     beta_e_skills: np.ndarray,
+    target_fit_weight: float | None = None,
 ) -> SynergyBreakdown:
     """
-    Tier 2 CPU Synergy Gate Math:
+    Tier 2 CPU Synergy Gate Math (Aligned with Tier 1 Role-Target Retrieval):
     1. Bounded Domain Alignment D(A, B) in [0, 1]
-    2. Skill Complementarity V(A, B) in [0, 1] (linear divergence or calibrated Gaussian sweet-spot)
-    3. Composite Synergy Score W(A, B) = sqrt(D * V) in [0, 1]
+    2. Target Skill Match M_target(B) = (1 + cos(E_skills_ideal, E_skills_B)) / 2 in [0, 1]
+    3. Alpha-Beta Skill Complementarity V(A, B) in [0, 1] (linear divergence or Gaussian sweet-spot)
+    4. Effective Skill Score E_skill = gamma * M_target + (1 - gamma) * V
+    5. Composite Synergy Score W(A, B) = sqrt(D * E_skill) in [0, 1]
     """
     settings = get_settings()
+    gamma = settings.target_fit_weight if target_fit_weight is None else target_fit_weight
+    gamma = max(0.0, min(1.0, gamma))
 
     s_domain = cosine_similarity(alpha_e_domain, beta_e_domain)
     s_skills = cosine_similarity(alpha_e_skills, beta_e_skills)
+    s_target_skills = cosine_similarity(target_e_skills_ideal, beta_e_skills)
 
     domain_alignment = (1.0 + s_domain) / 2.0
+    target_skill_match = (1.0 + s_target_skills) / 2.0
 
     if settings.use_calibrated_sweet_spot:
         diff = s_skills - settings.sweet_spot_mu
@@ -45,14 +53,22 @@ def compute_synergy_breakdown(
         skill_comp = 1.0 - ((1.0 + s_skills) / 2.0)
 
     domain_alignment = max(0.0, min(1.0, domain_alignment))
+    target_skill_match = max(0.0, min(1.0, target_skill_match))
     skill_comp = max(0.0, min(1.0, skill_comp))
-    w_score = math.sqrt(domain_alignment * skill_comp)
+
+    effective_skill = (gamma * target_skill_match) + ((1.0 - gamma) * skill_comp)
+    effective_skill = max(0.0, min(1.0, effective_skill))
+
+    w_score = math.sqrt(domain_alignment * effective_skill)
 
     return SynergyBreakdown(
         domain_cosine=round(s_domain, 6),
         skills_cosine=round(s_skills, 6),
+        target_skills_cosine=round(s_target_skills, 6),
         domain_alignment=round(domain_alignment, 6),
+        target_skill_match=round(target_skill_match, 6),
         skill_complementarity=round(skill_comp, 6),
+        effective_skill_score=round(effective_skill, 6),
         w_score=round(w_score, 6),
     )
 
@@ -63,6 +79,7 @@ def filter_role_candidates(
     target: dict[str, Any],
     tier1_rows: list[dict[str, Any]],
     tau: float | None = None,
+    target_fit_weight: float | None = None,
 ) -> list[GatedCandidate]:
     """
     Evaluate Tier 1 HNSW candidates on CPU and drop any pair below threshold tau.
@@ -70,14 +87,17 @@ def filter_role_candidates(
     """
     settings = get_settings()
     threshold = settings.synergy_tau if tau is None else tau
+    target_e_skills_ideal = np.asarray(target["e_skills_ideal"], dtype=np.float32)
     passed: list[GatedCandidate] = []
 
     for row in tier1_rows:
         scores = compute_synergy_breakdown(
             alpha_e_domain=alpha_e_domain,
             alpha_e_skills=alpha_e_skills,
+            target_e_skills_ideal=target_e_skills_ideal,
             beta_e_domain=row["e_domain"],
             beta_e_skills=row["e_skills"],
+            target_fit_weight=target_fit_weight,
         )
         if scores.w_score >= threshold:
             passed.append(
@@ -102,6 +122,7 @@ def run_tier1_tier2_pipeline(
     alpha_user_id: str,
     tau: float | None = None,
     top_k_per_role: int | None = None,
+    target_fit_weight: float | None = None,
 ) -> TeamAssemblyResult:
     """
     Execute Tier 1 (pgvector HNSW recall) -> Tier 2 (CPU synergy gating +
@@ -147,6 +168,7 @@ def run_tier1_tier2_pipeline(
             target=target,
             tier1_rows=tier1_rows,
             tau=tau,
+            target_fit_weight=target_fit_weight,
         )
         total_tier2_passed += len(passing)
 
