@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from core.config import get_settings
+from core.feedback_loop import process_feedback_event
 from core.llm1_onboarding import onboard_alpha, onboard_beta
 from core.llm2_blueprint import generate_project_blueprint
 from core.retrieval_gate import run_tier1_tier2_pipeline
@@ -18,7 +19,6 @@ from db.database import (
     close_pool,
     fetch_alpha_profile,
     get_pool,
-    log_match_feedback,
 )
 
 
@@ -26,6 +26,7 @@ class MatchRequest(BaseModel):
     alpha_user_id: str = Field(..., min_length=1, max_length=128)
     tau: float | None = Field(default=None, ge=0.0, le=1.0)
     top_k_per_role: int | None = Field(default=None, ge=1, le=500)
+    target_fit_weight: float | None = Field(default=None, ge=0.0, le=1.0)
     generate_blueprints: bool = Field(default=True)
 
 
@@ -39,7 +40,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="BrainChain V1 Vertical Slice API",
-    description="Asymmetric Role-Gap Retrieval, Factored Synergy Gating, and Grounded Blueprint Synthesis",
+    description="Asymmetric Role-Gap Retrieval, Factored Synergy Gating, Dual-Layer Feedback, and Grounded Blueprint Synthesis",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -53,6 +54,7 @@ def health_check() -> dict[str, Any]:
         "vector_dim": settings.total_vector_dim,
         "subvector_dim": settings.subvector_dim,
         "synergy_tau": settings.synergy_tau,
+        "target_fit_weight": settings.target_fit_weight,
         "calibrated_sweet_spot": settings.use_calibrated_sweet_spot,
     }
 
@@ -95,6 +97,7 @@ def api_match_collaborators(req: MatchRequest) -> dict[str, Any]:
             alpha_user_id=req.alpha_user_id,
             tau=req.tau,
             top_k_per_role=req.top_k_per_role,
+            target_fit_weight=req.target_fit_weight,
         )
         tier1_tier2_ms = round((time.perf_counter() - t_retrieval_start) * 1000.0, 2)
     except ValueError as exc:
@@ -142,7 +145,7 @@ def api_match_collaborators(req: MatchRequest) -> dict[str, Any]:
 @app.post("/feedback")
 def api_log_feedback(req: FeedbackRequest) -> dict[str, Any]:
     try:
-        log_match_feedback(
+        result = process_feedback_event(
             alpha_id=req.alpha_id,
             beta_id=req.beta_id,
             target_id=req.target_id,
@@ -150,10 +153,10 @@ def api_log_feedback(req: FeedbackRequest) -> dict[str, Any]:
             action=req.action,
         )
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Failed to log feedback: {exc}") from exc
+        raise HTTPException(status_code=500, detail=f"Failed to process feedback: {exc}") from exc
 
     return {
-        "status": "logged",
+        **result,
         "alpha_id": req.alpha_id,
         "beta_id": req.beta_id,
         "action": req.action,
