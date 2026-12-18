@@ -1,0 +1,26 @@
+[
+  {
+    "policy": "no_feedback",
+    "num_queries": 7,
+    "hit_rate_within_k": 0.5714,
+    "mean_steps_to_accept": 9.0,
+    "total_llm1_reprojections": 0,
+    "reprojections_per_100_queries": 0.0
+  },
+  {
+    "policy": "rocchio_only",
+    "num_queries": 7,
+    "hit_rate_within_k": 0.7143,
+    "mean_steps_to_accept": 8.57,
+    "total_llm1_reprojections": 0,
+    "reprojections_per_100_queries": 0.0
+  },
+  {
+    "policy": "dual_layer",
+    "num_queries": 7,
+    "hit_rate_within_k": 1.0,
+    "mean_steps_to_accept": 7.43,
+    "total_llm1_reprojections": 8,
+    "reprojections_per_100_queries": 114.29
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "full_test_set": [
+    {
+      "method": "dense_cosine",
+      "num_queries": 7,
+      "recall@5": 0.0,
+      "recall@10": 0.119,
+      "mrr": 0.0642,
+      "ndcg@10": 0.0478,
+      "p50_ms": 0.24,
+      "p95_ms": 0.3,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "teamup_diversity",
+      "num_queries": 7,
+      "recall@5": 0.0,
+      "recall@10": 0.0952,
+      "mrr": 0.0712,
+      "ndcg@10": 0.045,
+      "p50_ms": 0.43,
+      "p95_ms": 0.45,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "confit_unfactored",
+      "num_queries": 7,
+      "recall@5": 0.0952,
+      "recall@10": 0.1429,
+      "mrr": 0.2366,
+      "ndcg@10": 0.1332,
+      "p50_ms": 0.24,
+      "p95_ms": 0.25,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "brainchain_linear",
+      "num_queries": 7,
+      "recall@5": 0.1667,
+      "recall@10": 0.3095,
+      "mrr": 0.3023,
+      "ndcg@10": 0.2113,
+      "p50_ms": 0.62,
+      "p95_ms": 0.64,
+      "tier3_pass_rate": 0.4893
+    },
+    {
+      "method": "brainchain_sweet_spot",
+      "num_queries": 7,
+      "recall@5": 0.0952,
+      "recall@10": 0.1429,
+      "mrr": 0.2364,
+      "ndcg@10": 0.1332,
+      "p50_ms": 0.63,
+      "p95_ms": 0.76,
+      "tier3_pass_rate": 0.0
+    }
+  ],
+  "complementary_subset": [
+    {
+      "method": "dense_cosine",
+      "num_queries": 0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "teamup_diversity",
+      "num_queries": 0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "confit_unfactored",
+      "num_queries": 0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "brainchain_linear",
+      "num_queries": 0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "tier3_pass_rate": null
+    },
+    {
+      "method": "brainchain_sweet_spot",
+      "num_queries": 0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "tier3_pass_rate": null
+    }
+  ]
+}

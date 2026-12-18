@@ -1,0 +1,8 @@
+{
+  "mu_s": 0.2,
+  "sigma_s": 0.5,
+  "gamma_target_fit_weight": 0.4,
+  "tau_star": 0.72,
+  "train_ndcg_at_10": 0.0647,
+  "tier3_passthrough_rate": 0.0383
+}
