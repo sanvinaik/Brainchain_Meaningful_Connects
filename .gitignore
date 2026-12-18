@@ -1,6 +1,8 @@
-﻿.venv/
+﻿.env
+.env.*
+.venv/
 __pycache__/
-*.py[cod]
-.env
-.pytest_cache/
-pgdata/
+*.pyc
+bench/data/raw_teams.jsonl
+bench/data/users.jsonl
+bench/data/embeddings.npz
