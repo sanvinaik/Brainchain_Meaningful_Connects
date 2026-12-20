@@ -1,0 +1,199 @@
+{
+  "anchor_robustness": {
+    "default_anchor": {
+      "random": {
+        "n_queries": 45,
+        "r10_pct": 1.67,
+        "ndcg10": 0.0115
+      },
+      "tfidf_skills": {
+        "n_queries": 45,
+        "r10_pct": 6.67,
+        "ndcg10": 0.0694
+      },
+      "dense_cosine": {
+        "n_queries": 45,
+        "r10_pct": 7.96,
+        "ndcg10": 0.084
+      },
+      "teamup_diversity": {
+        "n_queries": 45,
+        "r10_pct": 7.78,
+        "ndcg10": 0.072
+      },
+      "brainchain_linear": {
+        "n_queries": 45,
+        "r10_pct": 0.56,
+        "ndcg10": 0.0087
+      },
+      "brainchain_sweet_spot": {
+        "n_queries": 45,
+        "r10_pct": 4.81,
+        "ndcg10": 0.0425
+      }
+    },
+    "last_member_proxy": {
+      "random": {
+        "n_queries": 45,
+        "r10_pct": 1.67,
+        "ndcg10": 0.0115
+      },
+      "tfidf_skills": {
+        "n_queries": 45,
+        "r10_pct": 8.52,
+        "ndcg10": 0.0651
+      },
+      "dense_cosine": {
+        "n_queries": 45,
+        "r10_pct": 8.15,
+        "ndcg10": 0.071
+      },
+      "teamup_diversity": {
+        "n_queries": 45,
+        "r10_pct": 8.52,
+        "ndcg10": 0.0673
+      },
+      "brainchain_linear": {
+        "n_queries": 45,
+        "r10_pct": 0.56,
+        "ndcg10": 0.0031
+      },
+      "brainchain_sweet_spot": {
+        "n_queries": 45,
+        "r10_pct": 8.15,
+        "ndcg10": 0.0499
+      }
+    },
+    "random_member": {
+      "random": {
+        "n_queries": 45,
+        "r10_pct": 0.0,
+        "ndcg10": 0.0
+      },
+      "tfidf_skills": {
+        "n_queries": 45,
+        "r10_pct": 7.59,
+        "ndcg10": 0.0709
+      },
+      "dense_cosine": {
+        "n_queries": 45,
+        "r10_pct": 7.04,
+        "ndcg10": 0.0585
+      },
+      "teamup_diversity": {
+        "n_queries": 45,
+        "r10_pct": 10.74,
+        "ndcg10": 0.0909
+      },
+      "brainchain_linear": {
+        "n_queries": 45,
+        "r10_pct": 0.0,
+        "ndcg10": 0.0
+      },
+      "brainchain_sweet_spot": {
+        "n_queries": 45,
+        "r10_pct": 4.81,
+        "ndcg10": 0.0225
+      }
+    },
+    "all_members_avg": {
+      "random": {
+        "n_queries": 175,
+        "r10_pct": 1.9,
+        "ndcg10": 0.016
+      },
+      "tfidf_skills": {
+        "n_queries": 175,
+        "r10_pct": 6.48,
+        "ndcg10": 0.0565
+      },
+      "dense_cosine": {
+        "n_queries": 175,
+        "r10_pct": 8.14,
+        "ndcg10": 0.0723
+      },
+      "teamup_diversity": {
+        "n_queries": 175,
+        "r10_pct": 7.81,
+        "ndcg10": 0.0676
+      },
+      "brainchain_linear": {
+        "n_queries": 175,
+        "r10_pct": 1.48,
+        "ndcg10": 0.0096
+      },
+      "brainchain_sweet_spot": {
+        "n_queries": 175,
+        "r10_pct": 5.76,
+        "ndcg10": 0.0454
+      }
+    }
+  },
+  "threshold_sweep": [
+    {
+      "train_pct": 70,
+      "tau_star": 0.743,
+      "tier3_pass_rate_pct": 32.37,
+      "zero_result_rate_pct": 0.0,
+      "gated_r10_pct": 4.26
+    },
+    {
+      "train_pct": 75,
+      "tau_star": 0.748,
+      "tier3_pass_rate_pct": 27.65,
+      "zero_result_rate_pct": 0.0,
+      "gated_r10_pct": 4.26
+    },
+    {
+      "train_pct": 80,
+      "tau_star": 0.755,
+      "tier3_pass_rate_pct": 22.16,
+      "zero_result_rate_pct": 0.0,
+      "gated_r10_pct": 4.26
+    },
+    {
+      "train_pct": 85,
+      "tau_star": 0.762,
+      "tier3_pass_rate_pct": 16.58,
+      "zero_result_rate_pct": 4.44,
+      "gated_r10_pct": 4.26
+    },
+    {
+      "train_pct": 90,
+      "tau_star": 0.771,
+      "tier3_pass_rate_pct": 11.51,
+      "zero_result_rate_pct": 4.44,
+      "gated_r10_pct": 4.26
+    },
+    {
+      "train_pct": 95,
+      "tau_star": 0.784,
+      "tier3_pass_rate_pct": 6.4,
+      "zero_result_rate_pct": 20.0,
+      "gated_r10_pct": 4.26
+    }
+  ],
+  "hardened_synthetic": [
+    {
+      "scenario": "Complementary (target=0.45, mismatched mu=0.55)",
+      "dense_cosine": 0.0,
+      "teamup_diversity": 0.0036,
+      "brainchain_linear": 0.6457,
+      "brainchain_sweet_spot": 0.3208
+    },
+    {
+      "scenario": "Moderate (target=0.60, mismatched mu=0.50)",
+      "dense_cosine": 0.0047,
+      "teamup_diversity": 0.0516,
+      "brainchain_linear": 0.1318,
+      "brainchain_sweet_spot": 0.3281
+    },
+    {
+      "scenario": "Homophilic (target=0.80, mismatched mu=0.70)",
+      "dense_cosine": 0.6378,
+      "teamup_diversity": 0.2643,
+      "brainchain_linear": 0.0,
+      "brainchain_sweet_spot": 0.1102
+    }
+  ]
+}

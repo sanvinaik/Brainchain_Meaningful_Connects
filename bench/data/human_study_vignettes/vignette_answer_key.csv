@@ -1,0 +1,31 @@
+item_id,candidate_A_method,candidate_B_method,candidate_A_role,candidate_B_role
+V01,dense_cosine_homophily,brainchain_complementary,Physical Medicine Specialist,VR Game Developer (Unity / C#)
+V02,brainchain_complementary,dense_cosine_homophily,Computer Vision / Edge-AI Engineer,Crop Protection Researcher
+V03,brainchain_complementary,dense_cosine_homophily,Conversational AI / Narrative Game Designer,Litigation Clinic Director
+V04,brainchain_complementary,dense_cosine_homophily,Occupational Therapist / Deaf Accessibility Specialist,Music Information Retrieval Engineer
+V05,dense_cosine_homophily,brainchain_complementary,Clinical ML Researcher,Emergency Department Charge Nurse / Human Factors Lead
+V06,dense_cosine_homophily,brainchain_complementary,HVAC Simulation Specialist,Urban Industrial Designer / Civic Planner
+V07,dense_cosine_homophily,brainchain_complementary,Quantitative Risk Analyst,Marine Meteorologist / Satellite Oceanographer
+V08,brainchain_complementary,dense_cosine_homophily,Deaf Educator / Sign-Language Linguist,Deep Learning Vision Specialist
+V09,brainchain_complementary,dense_cosine_homophily,Public Health Supply Chain Coordinator,Embedded Systems Developer
+V10,brainchain_complementary,dense_cosine_homophily,Pediatric Oncologist / Translational Biologist,Computational Text-Mining Researcher
+V11,brainchain_complementary,dense_cosine_homophily,Developmental Cognitive Psychologist,Frontend Learning-Platform Engineer
+V12,dense_cosine_homophily,brainchain_complementary,Mechatronics Control Specialist,Polymer Chemist / Recycling Operations Lead
+V13,brainchain_complementary,dense_cosine_homophily,Behavioral Economist / Microfinance Field Researcher,Conversational AI Engineer
+V14,brainchain_complementary,dense_cosine_homophily,Heritage Conservation Architect / 3D Laser-Scan Specialist,Earthquake Engineering Specialist
+V15,dense_cosine_homophily,brainchain_complementary,Signal Processing Specialist,Wildlife Ecologist / Conservation Field Ranger
+V16,dense_cosine_homophily,brainchain_complementary,Food Safety Chemist,Materials Scientist / Flexible Printed-Electronics Engineer
+V17,brainchain_complementary,dense_cosine_homophily,Spatial Audio & Exhibition Designer,Cultural History Curator
+V18,dense_cosine_homophily,brainchain_complementary,Water Treatment Specialist,Humanitarian Logistics Field Coordinator
+V19,dense_cosine_homophily,brainchain_complementary,Wearable Electronics Engineer,Podiatrist / Diabetic Foot Care Specialist
+V20,brainchain_complementary,dense_cosine_homophily,Investigative Data Journalist,Earth-Observation Scientist
+V21,dense_cosine_homophily,brainchain_complementary,Respiratory Therapist,Indie Game Designer / Sound Artist
+V22,dense_cosine_homophily,brainchain_complementary,Control Systems Researcher,Electrical Distribution / Utility Tariff Engineer
+V23,brainchain_complementary,dense_cosine_homophily,Industrial Prototyping / 3D-Printing Specialist,Medical Imaging Radiologist
+V24,brainchain_complementary,dense_cosine_homophily,Consumer Protection Lawyer / Plain-Language Editor,Document-AI Engineer
+V25,dense_cosine_homophily,brainchain_complementary,Tropical Animal Health Researcher,Optical Physics / Computational Imaging Engineer
+V26,brainchain_complementary,dense_cosine_homophily,Event Safety Officer / Public Emergency Commander,Transport / Traffic Flow Modeler
+V27,brainchain_complementary,dense_cosine_homophily,Blind Sports Fan Advocate / Radio Play-by-Play Commentator,Multimodal ML Engineer
+V28,brainchain_complementary,dense_cosine_homophily,Environmental Biofiltration / Plumbing Engineer,Urban Farming Agronomist
+V29,dense_cosine_homophily,brainchain_complementary,Acoustic Signal Specialist,Sleep Medicine Physician
+V30,dense_cosine_homophily,brainchain_complementary,Climate Risk Scientist,UX / Civic Data Designer
